@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find your dream job today. Browse and filter through hundreds of verified jobs from Google, Microsoft, Amazon, Infosys, TCS, and Accenture.">
+  
+  <title>Job Opportunities Portal | Find Your Dream Job Today</title>
+  
+  <!-- Google Fonts - Inter & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+  
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Skip to Main Content for Keyboard Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header & Navigation -->
+  <header class="app-header">
+    <div class="container header-container">
+      <!-- Logo -->
+      <a href="index.html" class="logo-container" aria-label="Job Opportunities Portal Home">
+        <span class="material-symbols-outlined logo-icon" aria-hidden="true">work</span>
+        <span class="logo-text">JobPortal</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#" class="nav-link active">Home</a></li>
+          <li><a href="#jobs-section" class="nav-link">Jobs</a></li>
+          <li><a href="#companies-section" class="nav-link">Companies</a></li>
+          <li><a href="#about-section" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+
+      <!-- Theme & Mobile Controls -->
+      <div class="header-actions">
+        <!-- Dark Mode Toggle Button -->
+        <button id="theme-toggle" class="theme-toggle btn-icon" aria-label="Toggle Light/Dark Theme" aria-checked="false">
+          <span class="material-symbols-outlined theme-icon-sun">light_mode</span>
+          <span class="material-symbols-outlined theme-icon-moon">dark_mode</span>
+        </button>
+
+        <!-- Hamburger Menu Button -->
+        <button id="menu-toggle" class="menu-toggle btn-icon" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="material-symbols-outlined hamburger-icon">menu</span>
+          <span class="material-symbols-outlined close-icon">close</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <nav class="mobile-nav" aria-label="Mobile Navigation Drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="#" class="mobile-nav-link active">Home</a></li>
+        <li><a href="#jobs-section" class="mobile-nav-link">Jobs</a></li>
+        <li><a href="#companies-section" class="mobile-nav-link">Companies</a></li>
+        <li><a href="#about-section" class="mobile-nav-link">About</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+    </div>
+    <div class="container hero-container">
+      <h1 class="hero-headline">Find Your <span class="gradient-text">Dream Job</span> Today</h1>
+      <p class="hero-subtitle">Discover thousands of job opportunities from top tech innovators and industry giants with competitive salaries and flexible working styles.</p>
+      
+      <!-- Hero Search Bar -->
+      <form id="hero-search-form" class="hero-search-container" role="search" aria-label="Search jobs">
+        <div class="search-input-wrapper">
+          <span class="material-symbols-outlined search-field-icon">search</span>
+          <input type="text" id="hero-search-input" placeholder="Job title, skills, keywords, or company..." aria-label="Search jobs by title, skills, keywords, or company">
+        </div>
+        <button type="submit" class="btn btn-primary btn-search">
+          <span class="material-symbols-outlined btn-search-icon">search</span>
+          <span>Search Jobs</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main App Layout -->
+  <main id="main-content" class="main-content-layout container">
+    <!-- Sidebar: Filters Section -->
+    <aside class="filters-sidebar" aria-label="Filter Jobs">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">Filters</h2>
+        <button id="reset-filters-btn" class="btn-text" type="button">Clear All</button>
+      </div>
+      
+      <form id="filters-form" class="filters-form">
+        <!-- Location Filter -->
+        <div class="filter-group">
+          <label for="filter-location" class="filter-label">Location</label>
+          <div class="select-wrapper">
+            <span class="material-symbols-outlined select-icon">location_on</span>
+            <select id="filter-location" class="filter-select" aria-label="Filter by Location">
+              <option value="all">All Locations</option>
+              <option value="Bangalore">Bangalore</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Pune">Pune</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Company Filter -->
+        <div class="filter-group">
+          <label for="filter-company" class="filter-label">Company</label>
+          <div class="select-wrapper">
+            <span class="material-symbols-outlined select-icon">corporate_fare</span>
+            <select id="filter-company" class="filter-select" aria-label="Filter by Company">
+              <option value="all">All Companies</option>
+              <option value="Google">Google</option>
+              <option value="Microsoft">Microsoft</option>
+              <option value="Amazon">Amazon</option>
+              <option value="Infosys">Infosys</option>
+              <option value="TCS">TCS</option>
+              <option value="Accenture">Accenture</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Job Type Filter -->
+        <div class="filter-group">
+          <label for="filter-job-type" class="filter-label">Job Type</label>
+          <div class="select-wrapper">
+            <span class="material-symbols-outlined select-icon">work_history</span>
+            <select id="filter-job-type" class="filter-select" aria-label="Filter by Job Type">
+              <option value="all">All Types</option>
+              <option value="Full Time">Full Time</option>
+              <option value="Part Time">Part Time</option>
+              <option value="Internship">Internship</option>
+              <option value="Remote">Remote</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </aside>
+
+    <!-- Job Listings Section -->
+    <section id="jobs-section" class="jobs-listings-section" aria-labelledby="listings-heading">
+      <div class="listings-header">
+        <h2 id="listings-heading" class="section-title">Latest Job Openings</h2>
+        <div id="results-count" class="results-count" aria-live="polite">Loading jobs...</div>
+      </div>
+
+      <!-- Jobs Grid Container -->
+      <div id="jobs-grid" class="jobs-grid">
+        <!-- Rendered Job Cards, Skeletons, or Error States will go here -->
+      </div>
+
+      <!-- Pagination Container -->
+      <nav id="pagination-nav" class="pagination-nav" aria-label="Pagination Navigation">
+        <!-- Paginated buttons will be generated here -->
+      </nav>
+    </section>
+  </main>
+
+  <!-- Dummy sections for Navigation anchors to improve user experience -->
+  <section id="companies-section" class="placeholder-section">
+    <div class="container">
+      <h2>Top Featured Companies</h2>
+      <div class="companies-badges">
+        <div class="company-badge"><span class="company-logo-stub g-logo">G</span> Google</div>
+        <div class="company-badge"><span class="company-logo-stub m-logo">M</span> Microsoft</div>
+        <div class="company-badge"><span class="company-logo-stub a-logo">A</span> Amazon</div>
+        <div class="company-badge"><span class="company-logo-stub i-logo">I</span> Infosys</div>
+        <div class="company-badge"><span class="company-logo-stub t-logo">T</span> TCS</div>
+        <div class="company-badge"><span class="company-logo-stub ac-logo">A</span> Accenture</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about-section" class="placeholder-section section-bg-alt">
+    <div class="container about-grid">
+      <div>
+        <h2>About Job Opportunities Portal</h2>
+        <p>Our platform connects skilled developers, designers, and business professionals with leading enterprise and technology companies worldwide. Built with pure performance, accessibility, and user experience in mind, we simplify the job hunt so you can focus on building your career.</p>
+      </div>
+      <div>
+        <h2>Why Choose Us?</h2>
+        <ul class="why-us-list">
+          <li><span class="material-symbols-outlined check-icon">check_circle</span> Instant matching using live skills search</li>
+          <li><span class="material-symbols-outlined check-icon">check_circle</span> Verified salaries and accurate job types</li>
+          <li><span class="material-symbols-outlined check-icon">check_circle</span> Fast, reliable, and accessible interface</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="container footer-grid">
+      <!-- Info Column -->
+      <div class="footer-col footer-col-about">
+        <a href="index.html" class="logo-container logo-footer">
+          <span class="material-symbols-outlined logo-icon">work</span>
+          <span class="logo-text">JobPortal</span>
+        </a>
+        <p class="footer-about-text">A modern, lightweight job opportunities board mapping talented professionals to tier-one corporations. Built with accessibility and visual excellence.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h3 class="footer-col-title">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#jobs-section">Jobs Listings</a></li>
+          <li><a href="#companies-section">Featured Companies</a></li>
+          <li><a href="#about-section">About Platform</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-col">
+        <h3 class="footer-col-title">Contact Us</h3>
+        <ul class="footer-contact-info">
+          <li>
+            <span class="material-symbols-outlined footer-icon">mail</span>
+            <span>support@jobportal.com</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined footer-icon">phone</span>
+            <span>+91 80 4912 3456</span>
+          </li>
+          <li>
+            <span class="material-symbols-outlined footer-icon">location_on</span>
+            <span>Tech Park, Bangalore, Karnataka, India</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Social Media Media -->
+      <div class="footer-col">
+        <h3 class="footer-col-title">Follow Us</h3>
+        <div class="social-icons">
+          <a href="#" class="social-link" aria-label="Follow us on LinkedIn">
+            <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Follow us on Twitter">
+            <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Follow us on GitHub">
+            <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p class="copyright">&copy; 2026 JobOpportunitiesPortal. All rights reserved. Made for developers.</p>
+        <ul class="footer-bottom-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Settings</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Script Entry point (Type module) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

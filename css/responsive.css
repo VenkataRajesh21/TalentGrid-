@@ -1,0 +1,370 @@
+/* ==========================================================================
+   RESPONSIVE DESIGN SYSTEM
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Breakpoints Reference:
+   - Mobile: Default (up to 767px)
+   - Tablet: 768px to 1023px
+   - Desktop: 1024px and above
+   -------------------------------------------------------------------------- */
+
+/* Hide mobile/tablet elements on desktop by default */
+.menu-toggle {
+  display: none;
+}
+
+.mobile-drawer {
+  display: none;
+}
+
+/* Float action filter button for mobile (revealed in responsive query) */
+.mobile-filter-trigger-container {
+  display: none;
+}
+
+/* Backdrop overlay for mobile drawer and mobile filters */
+.drawer-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 98;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.drawer-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   MEDIUM / TABLET BREAKPOINT (< 1024px)
+   ========================================================================== */
+@media screen and (max-width: 1023.98px) {
+  /* Header adjustments */
+  .desktop-nav {
+    display: none;
+  }
+  
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* Hamburger Toggle Animation */
+  .menu-toggle[aria-expanded="true"] .hamburger-icon {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded="true"] .close-icon {
+    display: block;
+  }
+
+  .menu-toggle[aria-expanded="false"] .close-icon {
+    display: none;
+  }
+
+  /* Navigation Drawer */
+  .mobile-drawer {
+    display: block;
+    position: fixed;
+    top: 4.5rem;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 4.5rem);
+    background-color: var(--card-bg);
+    z-index: 97;
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s var(--transition-bezier), 
+                opacity 0.3s var(--transition-bezier),
+                background-color var(--transition-speed) var(--transition-bezier);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .mobile-drawer.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-nav {
+    padding: 2.5rem 2rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .mobile-nav-link {
+    display: block;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .mobile-nav-link:hover,
+  .mobile-nav-link.active {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+  }
+
+  /* Hero Section Font Sizing */
+  .hero-headline {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+  }
+
+  /* Main Layout */
+  .main-content-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-top: 2rem;
+  }
+
+  /* Collapsible Filters Drawer for Mobile/Tablet */
+  .filters-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 300px;
+    z-index: 100;
+    border-radius: 0;
+    border: none;
+    border-right: 1px solid var(--border-color);
+    transform: translateX(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.3s var(--transition-bezier), 
+                opacity 0.3s var(--transition-bezier), 
+                visibility 0.3s var(--transition-bezier),
+                background-color var(--transition-speed) var(--transition-bezier);
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .filters-sidebar.open {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Floating trigger for filters on mobile/tablet */
+  .mobile-filter-trigger-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
+  }
+
+  .btn-filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+  }
+
+  .btn-filter-toggle:hover {
+    background-color: var(--border-color);
+    border-color: var(--border-hover);
+  }
+
+  .btn-filter-toggle .filter-count-badge {
+    background-color: var(--primary-color);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 700;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: var(--border-radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Layout grids */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  
+  .footer-col-about {
+    grid-column: span 2;
+  }
+}
+
+/* ==========================================================================
+   SMALL / MOBILE BREAKPOINT (< 768px)
+   ========================================================================== */
+@media screen and (max-width: 767.98px) {
+  /* Padding updates */
+  body {
+    font-size: 15px;
+  }
+
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Hero Adjustments */
+  .hero-section {
+    padding: 3.5rem 0 4.5rem;
+  }
+
+  .hero-headline {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Mobile Search Bar - Stack elements */
+  .hero-search-container {
+    flex-direction: column;
+    padding: 0.75rem;
+    border-radius: var(--border-radius-md);
+    gap: 0.75rem;
+  }
+
+  .search-input-wrapper {
+    padding-left: 0.25rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+  }
+
+  .btn-search {
+    width: 100%;
+    padding: 0.85rem;
+  }
+
+  /* Job Listings Section */
+  .listings-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+  }
+
+  /* Job Card changes for tight screens */
+  .job-card {
+    padding: 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .company-logo-wrapper {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .job-title {
+    font-size: 1.05rem;
+  }
+
+  .card-meta-list {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .meta-item {
+    font-size: 0.8rem;
+  }
+
+  .skills-tags-container {
+    padding-top: 0.75rem;
+  }
+
+  /* Pagination: Make it compact */
+  .pagination-nav {
+    gap: 0.25rem;
+  }
+
+  .pagination-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 0.85rem;
+  }
+
+  .pagination-btn-arrow span:not(.pagination-arrow-icon) {
+    display: none; /* Hide 'Prev' and 'Next' text, keep only icons */
+  }
+
+  .pagination-btn-arrow {
+    padding: 0 0.5rem;
+  }
+
+  /* Footer Adjustments */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-col-about {
+    grid-column: span 1;
+  }
+
+  .footer-bottom-flex {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .footer-bottom-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
+
+/* Extra small viewport adjustments */
+@media screen and (max-width: 360px) {
+  .hero-headline {
+    font-size: 1.75rem;
+  }
+  
+  .filters-sidebar {
+    width: 260px;
+  }
+}
